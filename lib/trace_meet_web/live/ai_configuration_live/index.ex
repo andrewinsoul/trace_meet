@@ -56,7 +56,7 @@ defmodule TraceMeetWeb.AIConfigurationLive.Index do
     end
   end
 
-  def handle_event("meeting_type_changed", %{"prompt" => attrs}, socket) do
+  def handle_event("validate", %{"prompt" => attrs}, socket) do
     {:noreply, assign(socket, :form, to_form(attrs, as: :prompt))}
   end
 
@@ -208,7 +208,13 @@ defmodule TraceMeetWeb.AIConfigurationLive.Index do
             <p class="mt-1 text-xs leading-5 text-[#68756C]">
               These instructions define how TraceMeet cleans transcripts for this meeting type. Be explicit about what to preserve, remove, and emphasize. TraceMeet's platform guardrails are always applied and cannot be overridden. Configurations are immutable; create a new one to change your instructions.
             </p>
-            <.form for={@form} as={:prompt} phx-submit="save" class="mt-5 space-y-4">
+            <.form
+              for={@form}
+              as={:prompt}
+              phx-change="validate"
+              phx-submit="save"
+              class="mt-5 space-y-4"
+            >
               <div>
                 <label class="mb-1.5 block text-sm font-medium text-[#26352B]">
                   Configuration name
@@ -226,7 +232,6 @@ defmodule TraceMeetWeb.AIConfigurationLive.Index do
                   id="prompt-meeting-type"
                   name="prompt[meeting_type]"
                   required
-                  phx-change="meeting_type_changed"
                   class="block w-full rounded-lg border border-[#DCE5DE] bg-white px-3.5 py-3 text-sm text-[#17231C] outline-none focus:border-[#087C43] focus:ring-4 focus:ring-[#087C43]/10"
                 >
                   <option

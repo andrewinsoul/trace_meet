@@ -274,7 +274,6 @@ defmodule TraceMeetWeb.MeetingLive.Form do
               <select
                 id="meeting-type"
                 name="meeting[meeting_type]"
-                phx-change="validate"
                 class="block w-full rounded-lg border border-[#DCE5DE] bg-white px-3.5 py-3 text-sm text-[#17231C] outline-none focus:border-[#087C43] focus:ring-4 focus:ring-[#087C43]/10"
               >
                 <option
